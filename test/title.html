@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    .dynamic-title {
+      font-size: 6vw;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff7e5f, #feb47b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(254, 180, 123, 0.5);
+    }
+
+    .title-char {
+      display: inline-block;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: pop 0.6s ease forwards, breathe 3s infinite ease-in-out;
+    }
+
+    @keyframes pop {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1 class="dynamic-title" id="title">
+    <span class="title-char">一</span>
+    <span class="title-char">千</span>
+    <span class="title-char">零</span>
+    <span class="title-char">一</span>
+    <span class="title-char">夜</span>
+  </h1>
+
+  <script>
+    // 逐字添加动画延迟
+    const chars = document.querySelectorAll('.title-char');
+    chars.forEach((char, index) => {
+      char.style.animationDelay = `${index * 0.3}s`;
+    });
+  </script>
+</body>
+
+</html>

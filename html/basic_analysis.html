@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>basic analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div class="starry-background" id="starryBackground"></div>
+    <div class="container">
+        <h1>首先，我们来了解下不同类型的游戏基本数据</h1>
+
+        <!-- 平均价格部分 -->
+        <h2 class="section-title">按平均价格排序</h2>
+        <div class="summary-bottles">
+            <div class="bottles-container">
+                <!-- 休闲游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">¥42.78</div>
+                    <div class="bottle-image">
+                        <img src="../img/休闲.png" alt="休闲">
+                    </div>
+                    <div class="bottle-count">599款游戏</div>
+                </div>
+
+                <!-- 冒险游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">¥56.49</div>
+                    <div class="bottle-image">
+                        <img src="../img/冒险.png" alt="冒险">
+                    </div>
+                    <div class="bottle-count">1043款游戏</div>
+                </div>
+
+                <!-- 独立游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">¥60.02</div>
+                    <div class="bottle-image">
+                        <img src="../img/独立.png" alt="独立">
+                    </div>
+                    <div class="bottle-count">479款游戏</div>
+                </div>
+
+                <!-- 动作游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">¥68.22</div>
+                    <div class="bottle-image">
+                        <img src="../img/动作.png" alt="动作">
+                    </div>
+                    <div class="bottle-count">2172款游戏</div>
+                </div>
+
+                <!-- 其他游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">¥86.53</div>
+                    <div class="bottle-image">
+                        <img src="../img/其他.png" alt="其他">
+                    </div>
+                    <div class="bottle-count">312款游戏</div>
+                </div>
+
+                <!-- 模拟游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">¥96.91</div>
+                    <div class="bottle-image">
+                        <img src="../img/模拟.png" alt="模拟">
+                    </div>
+                    <div class="bottle-count">266款游戏</div>
+                </div>
+
+                <!-- 角色扮演游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">¥98.86</div>
+                    <div class="bottle-image">
+                        <img src="../img/角色扮演.png" alt="角色扮演">
+                    </div>
+                    <div class="bottle-count">204款游戏</div>
+                </div>
+            </div>
+
+            <div class="price-axis">
+                <div class="axis-line" style="top: -5px;"></div>
+                <div class="axis-direction direction-left">&lt; 价格更低</div>
+                <div class="axis-direction direction-right">价格更高 &gt;</div>
+
+                <div class="axis-marker marker-average">
+                    <div class="marker-dot average"></div>
+                    <div class="marker-price">¥65.89</div>
+                    <div class="marker-label">均值</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 高峰人气均值部分 -->
+        <h2 class="section-title">按高峰人气均值排序</h2>
+        <div class="summary-bottles">
+            <div class="bottles-container">
+                <!-- 模拟游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">315.61</div>
+                    <div class="bottle-image">
+                        <img src="../img/模拟.png" alt="模拟">
+                    </div>
+                    <div class="bottle-count">266款游戏</div>
+                </div>
+
+                <!-- 冒险游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">370.02</div>
+                    <div class="bottle-image">
+                        <img src="../img/冒险.png" alt="冒险">
+                    </div>
+                    <div class="bottle-count">1043款游戏</div>
+                </div>
+
+                <!-- 独立游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">392.79</div>
+                    <div class="bottle-image">
+                        <img src="../img/独立.png" alt="独立">
+                    </div>
+                    <div class="bottle-count">479款游戏</div>
+                </div>
+
+                <!-- 其他游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">451.29</div>
+                    <div class="bottle-image">
+                        <img src="../img/其他.png" alt="其他">
+                    </div>
+                    <div class="bottle-count">312款游戏</div>
+                </div>
+
+                <!-- 休闲游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">505.48</div>
+                    <div class="bottle-image">
+                        <img src="../img/休闲.png" alt="休闲">
+                    </div>
+                    <div class="bottle-count">599款游戏</div>
+                </div>
+
+                <!-- 动作游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">661.68</div>
+                    <div class="bottle-image">
+                        <img src="../img/动作.png" alt="动作">
+                    </div>
+                    <div class="bottle-count">2172款游戏</div>
+                </div>
+
+                <!-- 角色扮演游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">730.25</div>
+                    <div class="bottle-image">
+                        <img src="../img/角色扮演.png" alt="角色扮演">
+                    </div>
+                    <div class="bottle-count">204款游戏</div>
+                </div>
+            </div>
+
+            <div class="price-axis">
+                <div class="axis-line" style="top: -5px;"></div>
+                <div class="axis-direction direction-left">&lt; 人气更低</div>
+                <div class="axis-direction direction-right">人气更高 &gt;</div>
+
+                <div class="axis-marker marker-average">
+                    <div class="marker-dot average"></div>
+                    <div class="marker-price">529.61</div>
+                    <div class="marker-label">均值</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 平均量化评分部分 -->
+        <h2 class="section-title">按平均量化评分排序</h2>
+        <div class="summary-bottles">
+            <div class="bottles-container">
+                <!-- 其他游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">3.09</div>
+                    <div class="bottle-image">
+                        <img src="../img/其他.png" alt="其他">
+                    </div>
+                    <div class="bottle-count">312款游戏</div>
+                </div>
+
+                <!-- 模拟游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">3.17</div>
+                    <div class="bottle-image">
+                        <img src="../img/模拟.png" alt="模拟">
+                    </div>
+                    <div class="bottle-count">266款游戏</div>
+                </div>
+
+                <!-- 角色扮演游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">3.20</div>
+                    <div class="bottle-image">
+                        <img src="../img/角色扮演.png" alt="角色扮演">
+                    </div>
+                    <div class="bottle-count">204款游戏</div>
+                </div>
+
+                <!-- 动作游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">3.34</div>
+                    <div class="bottle-image">
+                        <img src="../img/动作.png" alt="动作">
+                    </div>
+                    <div class="bottle-count">2172款游戏</div>
+                </div>
+
+                <!-- 休闲游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">3.40</div>
+                    <div class="bottle-image">
+                        <img src="../img/休闲.png" alt="休闲">
+                    </div>
+                    <div class="bottle-count">599款游戏</div>
+                </div>
+
+                <!-- 独立游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">3.51</div>
+                    <div class="bottle-image">
+                        <img src="../img/独立.png" alt="独立">
+                    </div>
+                    <div class="bottle-count">479款游戏</div>
+                </div>
+
+                <!-- 冒险游戏 -->
+                <div class="bottle">
+                    <div class="bottle-label">3.63</div>
+                    <div class="bottle-image">
+                        <img src="../img/冒险.png" alt="冒险">
+                    </div>
+                    <div class="bottle-count">1043款游戏</div>
+                </div>
+            </div>
+
+            <div class="price-axis">
+                <div class="axis-line" style="top: -5px;"></div>
+                <div class="axis-direction direction-left">&lt; 评分更低</div>
+                <div class="axis-direction direction-right">评分更高 &gt;</div>
+                <div class="axis-marker marker-average">
+                    <div class="marker-dot average"></div>
+                    <div class="marker-price">3.39</div>
+                    <div class="marker-label">均值</div>
+                </div>
+            </div>
+        </div>
+        <div class="narrative-content" id="narrativeContent">
+            <h2 class="narrative-title">可以发现价格、人气均并非品质的绝对保证。</h2>
+            <p class="narrative-text">
+                平均价格最高的“角色扮演”类（3077）并非评分榜首，
+                而评分最高的“休闲”类（8.6）和“独立”类（8.6）价格仅居中游。
+                这揭示了市场中存在被低估的“性价比”选项。
+            </p>
+            <p class="narrative-text">
+                同样，高峰人气均值最高的类型，并未出现在评分榜首。
+                一些游戏因社交属性、流行趋势或特定玩法而广受欢迎，
+                但其质量并未获得最高认可。
+                反之，一些评分优异的类型，人气却相对温和，它们可能更适合追求深度体验的玩家。
+            </p>
+            <h2 class="narrative-title">如果加入年份分析，还能发现什么？</h2>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="pick-me-button" onclick="window.location.href='year_analysis.html'">Pick Me!</button>
+            </div>
+        </div>
+
+
+        <script src="../js/script.js"></script>
+        <script src="../js/basic_analysis.js"></script>
+</body>
+
+</html>

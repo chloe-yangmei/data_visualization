@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick Your Choice!</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0F25;
+      color: #ffffff;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+
+    .bg-primary {
+      background-color: #4F46E5;
+    }
+
+    .bg-primary/90 {
+      background-color: rgba(79, 70, 229, 0.9);
+    }
+
+    .bg-dark {
+      background-color: #0f172a;
+    }
+
+    .text-primary {
+      color: #4F46E5;
+    }
+
+    .text-light {
+      color: #E0E8FF;
+    }
+
+    .text-secondary {
+      color: #A0A8FF;
+    }
+
+    .genre-action {
+      color: #FF6B6B;
+    }
+
+    .genre-adventure {
+      color: #4ECDC4;
+    }
+
+    .genre-role-playing-game {
+      color: #45B7D1;
+    }
+
+    .genre-simulation {
+      color: #96CEB4;
+    }
+
+    .genre-indie {
+      color: #FFEAA7;
+    }
+
+    .genre-casual {
+      color: #DDA0DD;
+    }
+
+    .genre-other {
+      color: #F7A278;
+    }
+
+    .review-very-negative {
+      color: #EF4444;
+    }
+
+    .review-negative {
+      color: #F97316;
+    }
+
+    .review-mostly-negative {
+      color: #F59E0B;
+    }
+
+    .review-mixed {
+      color: #FFEAA7;
+    }
+
+    .review-mostly-positive {
+      color: #4ECDC4;
+    }
+
+    .review-positive {
+      color: #10B981;
+    }
+
+    .review-very-positive {
+      color: #3B82F6;
+    }
+
+    .review-overwhelmingly-positive {
+      color: #8B5CF6;
+    }
+
+    .gradient-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      text-decoration: none;
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    .gradient-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .gradient-button:active {
+      transform: translateY(0);
+    }
+
+    .filter-section-title {
+      color: #E0E8FF;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #333;
+    }
+
+    .filter-input {
+      background-color: rgba(26, 32, 50, 0.8);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      border-radius: 8px;
+      color: #E0E8FF;
+      padding: 10px 12px;
+      font-size: 14px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .filter-input:focus {
+      outline: none;
+      border-color: rgba(124, 58, 237, 0.6);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+    }
+
+    .filter-input::placeholder {
+      color: #6B7280;
+    }
+
+    .filter-select {
+      background-color: rgba(26, 32, 50, 0.8);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      border-radius: 8px;
+      color: #E0E8FF;
+      padding: 10px 12px;
+      font-size: 14px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: rgba(124, 58, 237, 0.6);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+    }
+
+    .filter-select option {
+      background-color: #1A2035;
+      color: #E0E8FF;
+    }
+
+    .game-card {
+      background-color: rgba(26, 32, 50, 0.9);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(79, 70, 229, 0.3);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(79, 70, 229, 0.5);
+    }
+
+    .game-card-image {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 8px;
+      background-color: #1A2035;
+      margin-bottom: 12px;
+    }
+
+    .game-card-title {
+      color: #E0E8FF;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .game-card-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .game-card-info-label {
+      color: #A0A8FF;
+      font-size: 12px;
+    }
+
+    .game-card-info-value {
+      color: #C0C8FF;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .game-card-description {
+      color: #A0A8FF;
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .loading-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 15, 37, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(79, 70, 229, 0.3);
+      border-top-color: #4F46E5;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 30px;
+      max-width: 100%;
+    }
+
+    .pagination-arrow {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pagination-arrow:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .pagination-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .pagination-container {
+      width: calc(100% - 130px);
+      max-width: 1152px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(79, 70, 229, 0.5) rgba(26, 32, 50, 0.5);
+    }
+
+    .pagination-container::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .pagination-container::-webkit-scrollbar-track {
+      background: rgba(26, 32, 50, 0.5);
+      border-radius: 3px;
+    }
+
+    .pagination-container::-webkit-scrollbar-thumb {
+      background: rgba(79, 70, 229, 0.5);
+      border-radius: 3px;
+    }
+
+    .pagination-container::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 70, 229, 0.8);
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 8px;
+      padding: 10px 0;
+    }
+
+    .pagination-button {
+      background-color: rgba(26, 32, 50, 0.8);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      color: #E0E8FF;
+      min-width: 45px;
+      height: 45px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pagination-button:hover {
+      background-color: rgba(79, 70, 229, 0.3);
+      border-color: rgba(124, 58, 237, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .pagination-button.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    @media (max-width: 767px) {
+      .filter-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .games-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .game-card {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1200px) {
+      .games-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 页面标题 -->
+  <section class="py-12 px-4">
+    <div class="container mx-auto max-w-5xl text-center">
+      <h1 class="text-5xl font-bold text-light mb-6">Pick 你的心选！</h1>
+      <p class="text-secondary text-lg">自定义你的筛选标准吧！</p>
+    </div>
+  </section>
+
+  <!-- 筛选模块 -->
+  <section class="py-8 px-4">
+    <div class="container mx-auto max-w-6xl">
+      <div class="bg-dark rounded-2xl p-6 shadow-lg">
+        <h2 class="text-2xl font-bold text-light mb-6">筛选条件</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 filter-grid">
+          <!-- 价格范围筛选 -->
+          <div>
+            <h3 class="filter-section-title">价格范围</h3>
+            <div class="flex items-center space-x-2">
+              <input type="number" id="min-price" placeholder="最低价格" min="0" max="500" class="filter-input">
+              <span class="text-secondary">-</span>
+              <input type="number" id="max-price" placeholder="最高价格" min="0" max="500" class="filter-input">
+            </div>
+          </div>
+
+          <!-- 游戏类型筛选 -->
+          <div>
+            <h3 class="filter-section-title">游戏类型</h3>
+            <select id="genre-filter" class="filter-select">
+              <option value="">全部类型</option>
+            </select>
+          </div>
+
+          <!-- 人气范围筛选 -->
+          <div>
+            <h3 class="filter-section-title">人气范围</h3>
+            <div class="flex items-center space-x-2">
+              <input type="number" id="min-players" placeholder="最低人气" min="0" max="1000000" class="filter-input">
+              <span class="text-secondary">-</span>
+              <input type="number" id="max-players" placeholder="最高人气" min="0" max="1000000" class="filter-input">
+            </div>
+          </div>
+
+          <!-- 评分等级筛选 -->
+          <div>
+            <h3 class="filter-section-title">评分等级</h3>
+            <select id="review-filter" class="filter-select">
+              <option value="">全部评分</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 筛选按钮 -->
+        <div class="mt-6 flex justify-between items-center">
+          <p class="text-secondary"><span id="result-count">0</span> 款游戏</p>
+          <div class="flex space-x-3">
+            <button id="apply-filter" class="gradient-button">
+              <i class="fa fa-filter mr-2"></i>应用筛选
+            </button>
+            <button id="reset-filter" class="gradient-button">
+              <i class="fa fa-times mr-2"></i>重置
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 游戏卡片列表 -->
+  <section class="py-12 px-4">
+    <div class="container mx-auto max-w-6xl">
+      <h2 class="text-2xl font-bold text-light mb-8">游戏列表</h2>
+      <!-- 游戏卡片网格 -->
+      <div id="games-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 games-grid">
+        <!-- 游戏卡片将通过JavaScript动态生成 -->
+        <div class="text-center py-12 text-secondary col-span-full">
+          <i class="fa fa-spinner fa-spin text-4xl mb-4"></i>
+          <p>加载中...</p>
+        </div>
+      </div>
+
+      <!-- 分页 -->
+      <div id="pagination" class="pagination"></div>
+    </div>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    let gamesData = [];
+    let filteredGames = [];
+    let currentPage = 1;
+    const itemsPerPage = 40;
+
+    const reviewCategories = [
+      'Very Negative',
+      'Negative',
+      'Mostly Negative',
+      'Mixed',
+      'Mostly Positive',
+      'Positive',
+      'Very Positive',
+      'Overwhelmingly Positive'
+    ];
+
+    const genreColors = {
+      'action': 'genre-action',
+      'adventure': 'genre-adventure',
+      'role-playing-game': 'genre-role-playing-game',
+      'simulation': 'genre-simulation',
+      'indie': 'genre-indie',
+      'casual': 'genre-casual',
+      'Other': 'genre-other'
+    };
+
+    const reviewColors = {
+      'Very Negative': 'review-very-negative',
+      'Negative': 'review-negative',
+      'Mostly Negative': 'review-mostly-negative',
+      'Mixed': 'review-mixed',
+      'Mostly Positive': 'review-mostly-positive',
+      'Positive': 'review-positive',
+      'Very Positive': 'review-very-positive',
+      'Overwhelmingly Positive': 'review-overwhelmingly-positive'
+    };
+
+    async function init() {
+      try {
+        const response = await fetch('../data/games_cleaned.csv');
+        if (!response.ok) {
+          throw new Error('网络响应错误');
+        }
+        const csvText = await response.text();
+
+        Papa.parse(csvText, {
+          header: true,
+          complete: function (results) {
+            gamesData = results.data.filter(row => row.title && row.price && row.main_genre && row.peak_players && row.review);
+            filteredGames = [...gamesData];
+
+            initFilterOptions();
+            displayGames(filteredGames);
+            updateResultCount(filteredGames.length);
+
+            console.log('游戏数据加载成功，共加载', gamesData.length, '条记录');
+          },
+          error: function (error) {
+            console.error('CSV解析失败:', error);
+            showError('数据解析失败，请稍后再试');
+          }
+        });
+      } catch (error) {
+        console.error('加载游戏数据失败:', error);
+        showError('数据加载失败，请稍后再试');
+      }
+    }
+
+    function initFilterOptions() {
+      const genres = [...new Set(gamesData.map(game => game.main_genre))].sort();
+      const genreSelect = document.getElementById('genre-filter');
+
+      genres.forEach(genre => {
+        if (genre && genre.trim()) {
+          const option = document.createElement('option');
+          option.value = genre.trim();
+          option.textContent = genre.trim();
+          genreSelect.appendChild(option);
+        }
+      });
+
+      const reviewSelect = document.getElementById('review-filter');
+      reviewCategories.forEach(review => {
+        const option = document.createElement('option');
+        option.value = review;
+        option.textContent = review;
+        reviewSelect.appendChild(option);
+      });
+    }
+
+    function displayGames(games, page = 1) {
+      const container = document.getElementById('games-container');
+      const paginationContainer = document.getElementById('pagination');
+
+      if (games.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-secondary col-span-full">
+            <i class="fa fa-search text-4xl mb-4"></i>
+            <p>没有找到符合条件的游戏</p>
+          </div>
+        `;
+        paginationContainer.innerHTML = '';
+        return;
+      }
+
+      const startIndex = (page - 1) * itemsPerPage;
+      const endIndex = startIndex + itemsPerPage;
+      const paginatedGames = games.slice(startIndex, endIndex);
+
+      container.innerHTML = paginatedGames.map(game => {
+        const price = parseFloat(game.price);
+        const players = parseInt(game.peak_players);
+        const displayPrice = price === 0 ? '免费' : `¥${price.toFixed(2)}`;
+        const displayPlayers = players >= 1000000
+          ? `${(players / 1000000).toFixed(1)}M`
+          : players >= 1000
+            ? `${(players / 1000).toFixed(0)}K`
+            : players;
+
+        const genreClass = genreColors[game.main_genre.toLowerCase()] || 'text-secondary';
+        const reviewClass = reviewColors[game.review] || 'text-light';
+
+        return `
+          <div class="game-card">
+            <img src="${game.image}" alt="${game.title}"
+              class="game-card-image"
+              onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=No+Image'">
+            <h3 class="game-card-title">${game.title}</h3>
+            <p class="game-card-description">${game.Short_Description}</p>
+
+            <div class="game-card-info">
+              <span class="game-card-info-label">价格</span>
+              <span class="game-card-info-value">${displayPrice}</span>
+            </div>
+            <div class="game-card-info">
+              <span class="game-card-info-label">类型</span>
+              <span class="${genreClass} font-bold">${game.main_genre}</span>
+            </div>
+            <div class="game-card-info">
+              <span class="game-card-info-label">人气</span>
+              <span class="game-card-info-value">${displayPlayers}</span>
+            </div>
+            <div class="game-card-info">
+              <span class="game-card-info-label">评分</span>
+              <span class="${reviewClass} font-bold">${game.review}</span>
+            </div>
+            <div class="game-card-info">
+              <span class="game-card-info-label">评分分数</span>
+              <span class="game-card-info-value">${game.review_score}</span>
+            </div>
+            <div class="game-card-info">
+              <span class="game-card-info-label">发布年份</span>
+              <span class="game-card-info-value">${game.release_year}</span>
+            </div>
+
+            <a href="${game.link}" target="_blank"
+              class="gradient-button w-full text-center">
+              <i class="fa fa-external-link-alt mr-2"></i>查看详情
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      renderPagination(games.length, page);
+    }
+
+    function renderPagination(totalItems, currentPage) {
+      const paginationContainer = document.getElementById('pagination');
+      const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+      if (totalPages <= 1) {
+        paginationContainer.innerHTML = '';
+        return;
+      }
+
+      let paginationHTML = '';
+
+      paginationHTML += `<button class="pagination-arrow" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+        <i class="fa fa-chevron-left"></i>
+      </button>`;
+
+      paginationHTML += `<div class="pagination-container">
+        <div class="pagination-buttons">`;
+
+      for (let i = 1; i <= totalPages; i++) {
+        const isActive = i === currentPage ? 'active' : '';
+        paginationHTML += `<button class="pagination-button ${isActive}" onclick="changePage(${i})">${i}</button>`;
+      }
+
+      paginationHTML += `</div></div>`;
+
+      paginationHTML += `<button class="pagination-arrow" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+        <i class="fa fa-chevron-right"></i>
+      </button>`;
+
+      paginationContainer.innerHTML = paginationHTML;
+    }
+
+    function changePage(page) {
+      currentPage = page;
+      displayGames(filteredGames, page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateResultCount(count) {
+      document.getElementById('result-count').textContent = `已筛选 ${count} 款游戏`;
+    }
+
+    function showLoading() {
+      const loadingOverlay = document.createElement('div');
+      loadingOverlay.id = 'loading-overlay';
+      loadingOverlay.className = 'loading-particles';
+      loadingOverlay.innerHTML = `
+        <div class="loading-spinner"></div>
+      `;
+      document.body.appendChild(loadingOverlay);
+    }
+
+    function hideLoading() {
+      const loadingOverlay = document.getElementById('loading-overlay');
+      if (loadingOverlay) {
+        loadingOverlay.remove();
+      }
+    }
+
+    function applyFilters() {
+      showLoading();
+
+      setTimeout(() => {
+        const minPrice = parseFloat(document.getElementById('min-price').value) || 0;
+        const maxPrice = parseFloat(document.getElementById('max-price').value) || Infinity;
+        const genre = document.getElementById('genre-filter').value;
+        const minPlayers = parseInt(document.getElementById('min-players').value) || 0;
+        const maxPlayers = parseInt(document.getElementById('max-players').value) || Infinity;
+        const review = document.getElementById('review-filter').value;
+
+        filteredGames = gamesData.filter(game => {
+          const price = parseFloat(game.price);
+          const players = parseInt(game.peak_players);
+
+          const priceMatch = price >= minPrice && price <= maxPrice;
+          const genreMatch = !genre || game.main_genre === genre;
+          const playersMatch = players >= minPlayers && players <= maxPlayers;
+          const reviewMatch = !review || game.review === review;
+
+          return priceMatch && genreMatch && playersMatch && reviewMatch;
+        });
+
+        currentPage = 1;
+        displayGames(filteredGames, currentPage);
+        updateResultCount(filteredGames.length);
+        hideLoading();
+      }, 500);
+    }
+
+    function resetFilters() {
+      document.getElementById('min-price').value = '';
+      document.getElementById('max-price').value = '';
+      document.getElementById('genre-filter').value = '';
+      document.getElementById('min-players').value = '';
+      document.getElementById('max-players').value = '';
+      document.getElementById('review-filter').value = '';
+
+      filteredGames = [...gamesData];
+      currentPage = 1;
+      displayGames(filteredGames, currentPage);
+      updateResultCount(filteredGames.length);
+    }
+
+    function showError(message) {
+      document.getElementById('games-container').innerHTML = `
+                <div class="text-center py-12 text-secondary col-span-full">
+                    <i class="fa fa-exclamation-circle text-4xl mb-4"></i>
+                    <p>${message}</p>
+                </div>
+            `;
+    }
+
+    document.getElementById('apply-filter').addEventListener('click', applyFilters);
+    document.getElementById('reset-filter').addEventListener('click', resetFilters);
+
+    init();
+  </script>
+</body>
+
+</html>

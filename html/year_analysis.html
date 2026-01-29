@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Year Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <style>
+    .container {
+      padding: 20px 15px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .analysis-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 15px;
+      margin-bottom: -15px;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: -15px;
+    }
+
+    .chart-container {
+      background-color: rgba(26, 32, 50, 0.8);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(79, 70, 229, 0.3);
+      padding: 5px;
+      height: 300px;
+    }
+
+    .narrative-section {
+      background-color: rgba(26, 32, 50, 0.8);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(79, 70, 229, 0.3);
+      padding: 30px;
+      margin-top: 20px;
+    }
+
+    .narrative-section h2 {
+      color: #E0E8FF;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .narrative-section p {
+      color: #A0A8FF;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="starry-background" id="starryBackground"></div>
+  <div class="container">
+    <h1>年度综合分析 (1993-2025)</h1>
+
+    <div class="analysis-container">
+      <div class="column">
+        <div class="chart-container">
+          <div id="dynamicChart1" style="width: 100%; height: 100%;"></div>
+        </div>
+        <div class="chart-container">
+          <div id="dynamicChart2" style="width: 100%; height: 100%;"></div>
+        </div>
+        <div class="chart-container">
+          <div id="dynamicChart3" style="width: 100%; height: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="chart-container">
+          <div id="stackedChart1" style="width: 100%; height: 100%;"></div>
+        </div>
+        <div class="chart-container">
+          <div id="stackedChart2" style="width: 100%; height: 100%;"></div>
+        </div>
+        <div class="chart-container">
+          <div id="stackedChart3" style="width: 100%; height: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="chart-container">
+          <div id="polarChart1" style="width: 100%; height: 100%;"></div>
+        </div>
+        <div class="chart-container">
+          <div id="polarChart2" style="width: 100%; height: 100%;"></div>
+        </div>
+        <div class="chart-container">
+          <div id="polarChart3" style="width: 100%; height: 100%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="narrative-section" style="font-size: 20px;">
+      <p>
+        结合右侧的极坐标堆叠图进行纵向观察，可以发现：
+      </p>
+      <p>
+        <strong>1.价格带宽的扩大。</strong>
+        在长达三十余年的时间轴上，游戏类型的平均价格分布从早期（1990年代至2000年代初）聚集在较窄的区间内；
+        到自2010年前后，环状区间逐渐膨胀，外环半径不断扩大，也就是说在物价飞升的时代，游戏也没逃过。
+      </p>
+      <p>
+        <strong>2.人气热点的发散。</strong>
+        极坐标堆叠图在人气维度上呈现出从"集中"到"发散"的鲜明模式。
+        早期环带显示玩家注意力高度集中于少数类型；而随着时间推移，代表不同年份的环带在更多类型扇区上的堆叠面积都有所增加，
+        且波动较大，人气热点在不同游戏之间轮动扩散，这也是玩家需求演进和市场创新活力的直接体现。
+      </p>
+      <p>
+        <strong>3.评分区间的收敛。</strong>
+        在评分维度上，极坐标堆叠图呈现，
+        早期环带在各类型扇区上的评分分布差异较大且不规则；
+        而越向外层（即越接近近年），环带边缘趋于规整，
+        不同扇区之间的评分厚度差异相对缩小，不同类型游戏的平均评分趋于稳定。
+        这就意味着，整个行业的品质基准线在稳步抬高，粗制滥造的作品越来越难以在任意类型中存活，市场正走向"整体精品化"下的差异化竞争。
+      </p>
+      <p>
+        结合前两列图表，还可以发现：
+
+      </p>
+      <p>
+        <strong>在价格方面</strong>，
+        不同类型游戏的发展轨迹差异显著。
+        以角色扮演类和模拟类为代表的传统核心类型始终维持在稳定的高价区间，反映出其持续的内容投入与市场定位。
+        而独立游戏的价格在近十年呈现出明确的上升曲线，标志着其从小众创作走向主流市场、商业模式日趋成熟的关键转变。
+
+        <strong>在人气方面</strong>，
+        动作类游戏的玩家热度虽长期较高，但伴随重磅作品的发布呈现周期性波动。
+        与此同时，随着多人联机与社交玩法的兴起，其他类型游戏也曾一度跃居人气前沿，
+        反映出玩家兴趣随技术与社会风潮的流动，也体现了游戏市场和用户选择的多样性。
+
+        <strong>在评分方面</strong>，冒险、独立等类型的口碑曲线长期在高位平稳运行，证明了其品质与玩家期待之间的可靠匹配。
+        相比之下，模拟等类型的评分则曾出现"过山车"式的剧烈起伏，这通常与特定标杆作品的成功或重大的运营事件密切相关，其品质共识尚未完全稳固。
+      </p>
+    </div>
+
+    <div style="text-align: center; margin-top: -30px;">
+      <button class="pick-me-button" id="pickMeButton" onclick="window.location.href='detail_analysis.html'">Pick
+        Me!</button>
+    </div>
+
+  </div>
+
+  <script src="../js/script.js"></script>
+  <script src="../js/year_analysis.js"></script>
+</body>
+
+</html>

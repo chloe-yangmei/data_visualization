@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick Me?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <!-- 星空背景 -->
+  <div class="starry-background" id="starryBackground"></div>
+
+  <!-- 主容器 -->
+  <div class="main-container" id="mainContainer">
+    <div class="title-container" id="titleContainer">
+      <h1 class="title" id="title">
+        <span class="title-char">P</span>
+        <span class="title-char">i</span>
+        <span class="title-char">c</span>
+        <span class="title-char">k</span>
+        <span class="title-char"> </span>
+        <span class="title-char">M</span>
+        <span class="title-char">e</span>
+        <span class="title-char">?</span>
+      </h1>
+    </div>
+
+    <div class="game-cards-container" id="gameCardsContainer">
+      <div class="game-card" style="top: 25%; left: -3%;">
+        <img src="../img/动作.png" alt="动作">
+      </div>
+      <div class="game-card" style="top: 30%; left: 12%; ">
+        <img src="../img/冒险.png" alt="冒险">
+      </div>
+      <div class="game-card" style="top: 35%; left: 27%;">
+        <img src="../img/角色扮演.png" alt="角色扮演">
+      </div>
+      <div class="game-card" style="top: 40%; left: 42%;">
+        <img src="../img/模拟.png" alt="模拟">
+      </div>
+      <div class="game-card" style="top: 35%; left: 57%;">
+        <img src="../img/休闲.png" alt="休闲">
+      </div>
+      <div class="game-card" style="top: 30%; left: 72%;">
+        <img src="../img/独立.png" alt="独立">
+      </div>
+      <div class="game-card" style="top: 25%; left: 87%;">
+        <img src="../img/其他.png" alt="其他">
+      </div>
+    </div>
+
+    <!-- 按钮绑定滚动事件 -->
+    <button class="pick-me-button" id="pickMeButton">Pick Me!</button>
+  </div>
+
+  <!-- 叙事内容 -->
+  <div class="narrative-content" id="narrativeContent">
+    <h2 class="narrative-title">Steam游戏千千万 究竟该pick哪一款？</h2>
+
+    <p class="narrative-text">
+      所以，在kaggle优质数据集的基础上，综合Steam平台API，我对游戏数据进行了清洗和处理，
+      并围绕价格、游戏类型、评分、人气等因素进行了可视化分析。
+    </p>
+    <p class="narrative-text">
+      需要说明的是，以下可视化分析数据仅基于kaggle数据集，共包含5075款游戏，并未包含Steam平台所有游戏数据。<br>
+      游戏类型以每款游戏的主要类型为准，占比小于3%的归为其它类型；<br>
+      人气通过在线高峰人数反映；<br>
+      评分则根据Steam平台的评分机制（评分呈现为very negative到 overwhelmingly positive一共9级）映射为（0，0.5，1，1.5，2，2.5，3，4，5）分；
+    </p>
+    <h2 class="narrative-title">那么，我发现了什么？</h2>
+    <div style="text-align: center; margin-top: 30px;">
+      <button class="pick-me-button" onclick="window.location.href='basic_analysis.html'">Pick Me!</button>
+    </div>
+  </div>
+
+  <script src="../js/script.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const titleChars = document.querySelectorAll('.title-char');
+      titleChars.forEach((char, index) => {
+        setTimeout(() => {
+          char.style.opacity = '1';
+          char.style.transform = 'scale(1)';
+          char.style.animation = 'pop 0.6s ease forwards';
+        }, 100 * index);
+      });
+
+      const starryBg = document.getElementById('starryBackground');
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = `${Math.random() * 3 + 1}px`;
+        star.style.height = star.style.width;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.animationDelay = `${Math.random() * 3}s`;
+        starryBg.appendChild(star);
+      }
+
+      const pickMeBtn = document.getElementById('pickMeButton');
+      pickMeBtn.addEventListener('click', function () {
+        const narrativeSection = document.getElementById('narrativeContent');
+        narrativeSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
